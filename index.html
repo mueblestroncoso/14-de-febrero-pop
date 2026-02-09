@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 de febreo</title>
+    <style>
+        body{
+            background-image: url('fondo.png');
+            background-repeat: no-repeat;
+            background-size: 100%;
+        }
+        .contenedor-pop{
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0px;
+            left: 0px;
+            background-color: #00000080;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: center;
+            z-index: 800;
+        }
+        .pop{
+            border-radius: 25px;
+            width: calc(40% - 50px);
+            height: auto;
+            padding: 25px 25px;
+            background:
+                radial-gradient(circle at top left, rgba(241, 71, 71, 0.6), transparent 60%),
+                radial-gradient(circle at top left, rgba(255, 120, 180, 0.6), transparent 60%),
+                radial-gradient(circle at bottom right, rgba(231, 87, 123, 0.5), transparent 60%),
+                linear-gradient(135deg, #b11226, #e63946);
+            z-index: 2;
+            padding-bottom: 0px;
+            overflow: hidden;
+            position: relative;
+        }
+        .h1-pop{
+            text-align: center;
+            color: #ffffff;
+            text-transform: uppercase;
+            width: 100%;
+            margin: 0%;
+            padding: 0%;
+            font-weight: 700;
+            font-size: clamp(30px, 2.5vw, 40px);
+        }
+        .contenedor-pop-blanco{
+            background-color: #ffffff;
+            width: calc(100% - 30px);
+            height: auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 15px 15px;
+            border-radius: 25px 25px 0px 0px;
+            margin-top: 25px;
+        }
+        /* CONTENEDOR DEL SOBRE */
+        .sobre{
+            position: relative;
+            width: 420px;
+            height: 280px;
+            perspective: 1000px;
+        }
+        /* CUERPO DEL SOBRE */
+        .sobre-cuerpo{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #e63946;
+            border-radius: 0 0 20px 20px;
+            z-index: 2;
+        }
+        /* TAPA DEL SOBRE */
+        .sobre-tapa{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #d62839;
+            clip-path: polygon(0 0, 100% 0, 50% 60%);
+            transform-origin: top;
+            animation: abrirSobre 2s ease forwards;
+            z-index: 4;
+        }
+        /* POP DENTRO DEL SOBRE */
+        .pop-animado{
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120%);
+            z-index: 3;
+
+            /* CLAVE */
+            display: none;
+            opacity: 0;
+        }
+        .texto-pop-frase{
+            width: 100%;
+            text-align: center;
+            font-size: clamp(18px, 2vw, 25px);
+        }
+        /* ANIMACIÓN DE APERTURA */
+        @keyframes abrirSobre{
+            0%{
+                transform: rotateX(0deg);
+            }
+            100%{
+                transform: rotateX(180deg);
+            }
+        }
+        .pop-visible{
+            display: flex;
+            flex-wrap: wrap;
+            width: 150% !important;
+            animation: salirPop 2s ease forwards;
+            z-index: 90;
+            position: relative;
+        }
+        /* ANIMACIÓN DEL POP */
+        @keyframes salirPop{
+            0%{
+                transform: translateX(-50%) translateY(120%);
+                opacity: 0;
+            }
+            100%{
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+        .sobre-desaparecer{
+            animation: fadeSobre 2s ease forwards;
+        }
+        .contenedor-svg-cupon{
+            background-color: #f54251;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 0px;
+            margin: 0%;
+            color: #ffffff;
+            cursor: pointer;
+            transition: 0.25s;
+            border-radius: 15px;
+            font-size: 17px;
+            align-content: center;
+            align-items: center;
+            display: flex;
+            overflow: hidden;
+            width: auto;
+            height: auto;
+        }
+        .contenedor-svg-cupon svg{
+            width: 20px;
+            margin: 0%;
+            padding: 0%;
+            margin: 0px 7.5px;
+        }
+        .cupon-pop{
+            background-color: #c93145;
+            padding: 10px 20px;
+            margin: 0%;
+            color: #ffffff;
+        }
+        .cerrar{
+            font-weight: 800;
+            font-size: 15px;
+            position: absolute;
+            right: 15px;
+            top: 0px;
+            cursor: pointer;
+            transition: 0.25s;
+            color: #ffffff;
+        }
+        .cerrar:active{
+            transform: scale(0.9);
+        }
+        .nube{
+            position: absolute;
+            bottom: 0px;
+            left: 0px;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+                animation: moverNube 60s linear infinite;
+        }
+        @keyframes fadeSobre{
+            0%{
+                opacity: 1;
+                transform: scale(1);
+            }
+            100%{
+                opacity: 0;
+                transform: scale(0.95);
+            }
+        }
+        /* RESPONSIVE */
+        @media(max-width:600px){
+            .sobre{
+                width: 90%;
+                height: 260px;
+            }
+        }
+        @media screen and (min-width: 1501px) and (max-width: 1800px){
+            .pop{
+                width: calc(55% - 40px);
+                /*padding: 20px 20px;*/
+            }
+        }
+        @media screen and (min-width: 1101px) and (max-width: 1500px){
+            .pop{
+                width: calc(65% - 40px);
+                /*padding: 20px 20px;*/
+            }
+        }
+        @media screen and (min-width: 801px) and (max-width: 1100px){
+            .pop{
+                width: calc(75% - 40px);
+                /*padding: 20px 20px;*/
+            }
+        }
+        @media screen and (min-width: 600px) and (max-width: 800px){
+            .pop{
+                width: calc(90% - 40px);
+                /*padding: 20px 20px;*/
+            }
+        }
+        @media screen and (min-width: 0px) and (max-width: 599px){
+            .pop{
+                width: calc(95% - 40px);
+                padding: 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-pop" id="id-contenedor-pop">
+        <div class="sobre">
+            <div class="sobre-tapa"></div>
+            <div class="sobre-cuerpo"></div>
+            <div class="pop pop-animado">
+                <p class="cerrar" onclick="cerrarpop()">X</p>
+                <h1 class="h1-pop">¡LAS HISTORIAS DE AMOR COMIENZAN EN CASA!</h1>
+                <div class="contenedor-pop-blanco">
+                    <p class="texto-pop-frase"><I>Feliz 14 de febrero te desea Muebles Troncoso</I></p>
+
+                    <div class="contenedor-svg-cupon">
+                        <p class="cupon-pop">CUPÓN WEB ACTIVO: LOVE777</p>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 11C6 8.17157 6 6.75736 6.87868 5.87868C7.75736 5 9.17157 5 12 5H15C17.8284 5 19.2426 5 20.1213 5.87868C21 6.75736 21 8.17157 21 11V16C21 18.8284 21 20.2426 20.1213 21.1213C19.2426 22 17.8284 22 15 22H12C9.17157 22 7.75736 22 6.87868 21.1213C6 20.2426 6 18.8284 6 16V11Z" stroke="#ffffff" stroke-width="2.5"/>
+                        <path d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5" stroke="#ffffff" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <img src="nubes.png" alt="" title="" class="nube">
+    </div>
+
+    <script>
+        const contenedor = document.getElementById('id-contenedor-pop');
+
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        const svg = `<svg width="50px" height="50px" viewBox="0 0 24 24" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.7 4C18.87 4 21 6.98 21 9.76C21 15.39 12.16 20 12 20C11.84 20 3 15.39 3 9.76C3 6.98 5.13 4 8.3 4C10.12 4 11.31 4.91 12 5.71C12.69 4.91 13.88 4 15.7 4Z"
+            stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+
+        function crearSVG() {
+            const div = document.createElement('div');
+            div.innerHTML = svg;
+            div.style.position = 'absolute';
+            div.style.bottom = '-60px';
+            div.style.opacity = 1;
+            div.style.zindex = 1;
+
+            const anchoContenedor = contenedor.clientWidth;
+            const anchoSVG = 50;
+
+            div.style.left = `${random(0, anchoContenedor - anchoSVG)}px`;
+
+            contenedor.appendChild(div);
+
+            const duracion = random(3, 8);
+
+            const altoContenedor = contenedor.clientHeight;
+            const extra = 100;
+            const variacion = random(0, 200);
+
+            div.animate([
+                { transform: 'translateY(0)', opacity: 1 },
+                {
+                    transform: `translateY(-${altoContenedor + extra + variacion}px)`,
+                    opacity: 0
+                }
+            ], {
+                duration: duracion * 1000,
+                easing: 'linear',
+                fill: 'forwards'
+            });
+
+            setTimeout(() => {
+                div.remove();
+            }, duracion * 1000);
+        }
+        setInterval(crearSVG, 500);
+
+        const tapa = document.querySelector('.sobre-tapa');
+        const pop = document.querySelector('.pop-animado');
+        const sobrecuerpo = document.querySelector('.sobre-cuerpo');
+        const sobretapa = document.querySelector('.sobre-tapa');
+
+        tapa.addEventListener('animationend', () => {
+            pop.classList.add('pop-visible');
+            sobrecuerpo.style.display = "none";
+            sobretapa.style.display = "none";
+        });
+
+        function cerrarpop(){
+            contenedor.style.display="none";
+        }
+    </script>
+</body>
+</html>
